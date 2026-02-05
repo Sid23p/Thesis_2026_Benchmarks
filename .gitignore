@@ -1,0 +1,7 @@
+04_Raw Data/
+venv/
+*.csv
+*.parquet
+__pycache__/
+.DS_Store
+.n8n/

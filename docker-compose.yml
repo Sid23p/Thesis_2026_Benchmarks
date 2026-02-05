@@ -1,0 +1,31 @@
+services:
+  n8n:
+    image: docker.n8n.io/n8nio/n8n
+    container_name: n8n-thesis-benchmark
+    ports:
+      - "5678:5678"
+    environment:
+      - N8N_BASIC_AUTH_ACTIVE=true
+      - N8N_BASIC_AUTH_USER=admin
+      - N8N_BASIC_AUTH_PASSWORD=password
+      - NODE_OPTIONS=--max-old-space-size=4096
+      - EXECUTIONS_DATA_SAVE_ON_ERROR=all
+      - EXECUTIONS_DATA_SAVE_ON_SUCCESS=none
+      - EXECUTIONS_DATA_PRUNE=true
+      - EXECUTIONS_DATA_MAX_AGE=1
+      - N8N_PUSH_BACKEND_WEBSOCKET_ENABLED=true
+    deploy:
+      resources:
+        limits:
+          cpus: '2'
+          memory: 4096M
+    volumes:
+      # --- THE JUDO MOVE ---
+      # We mount your local folders INTO the allowed ".n8n-files" directory
+      - ./04_Raw Data:/home/node/.n8n-files/raw_data
+      - ./03_Experiment:/home/node/.n8n-files/experiment_data
+      - n8n_data:/home/node/.n8n
+
+volumes:
+  n8n_data:
+#'docker-compose up -d' to start the container and 'docker-compose down to stop the container
